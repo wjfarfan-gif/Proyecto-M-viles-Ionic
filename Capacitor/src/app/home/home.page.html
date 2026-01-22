@@ -1,0 +1,37 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Ubicación</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+  <ion-button expand="block" (click)="obtenerUbicacion()">
+    Obtener Ubicación
+  </ion-button>
+  <!-- Mostrar coordenadas cuando existan -->
+  <div *ngIf="latitude !== null && longitude !== null" style="margin-top: 16px;">
+    <p><strong>Latitud:</strong> {{ latitude }}</p>
+    <p><strong>Longitud:</strong> {{ longitude }}</p>
+  </div>
+</ion-content>
+<ion-header>
+  </ion-header>
+<ion-content class="ion-padding">
+  <ion-button expand="full" (click)="takePhoto()">
+   Obtener Foto
+  </ion-button>
+  <img [src]="imageSource" *ngIf="imageSource">
+</ion-content>
+<ion-content class="ion-padding">
+  <ion-button expand="full" color="secondary" (click)="enviarNotificacion()">
+   Enviar Notificación Local
+  </ion-button>
+  <ion-content class="ion-padding">
+  <ion-button 
+    expand="full" 
+    color="tertiary" 
+    (click)="sharePhoto()"
+    *ngIf="imageSource" > 
+    Compartir Foto
+  </ion-button>
+  </ion-content>
+   </ion-content>
